@@ -10,7 +10,17 @@ This project automates the creation of soccer match highlights by:
 
 It uses a pre-trained **ResNet-50** for frame-level feature extraction and a custom **GRU model with an attention mechanism** for event classification. The repo also includes an end-to-end **ResNet-34 + GRU** variant (see `resnet34_and_gru_simultaneous.py`).
 
-This work is described in the paper **"Automated Highlight Generation using Deep Learning in Soccer Matches"** (J. Kothari, Y. Phalle, V. Agarwal, M. Katrodiya, 2026 IEEE International Conference on AI and Data Analytics, ICAD), which reports **92% clip-level event-classification accuracy** for the ResNet-features + GRU approach.
+This work is described in the paper [**"Automated Highlight Generation using Deep Learning in Soccer Matches"**](https://doi.org/10.1109/ICAD69378.2026.11608430) (J. Kothari, Y. Phalle, V. Agarwal, M. Katrodiya, 2026 IEEE International Conference on AI and Data Analytics, ICAD).
+
+The paper compares three architectures for classifying 10-second clips into 9 event types:
+
+| Model | Validation accuracy |
+|---|---|
+| ResNet2D + GRU | 53.0% |
+| ResNet2D + LSTM | 59.0% |
+| **ResNet-3D (r3d18)** | **91.1%** best configuration (≈78.6% average across configurations) |
+
+> **Note:** this repository contains the earlier course-project code (ResNet feature extraction + GRU variants and a ranking-based highlight script). The ResNet-3D model and the priority-tier highlight stitching algorithm described in the paper are not yet included here.
 
 > This repository is a fork of [aatmaj28/Soccer-Highlight-Generation](https://github.com/aatmaj28/Soccer-Highlight-Generation).
 
